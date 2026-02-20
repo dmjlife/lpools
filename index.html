@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uniswap Pool Stats</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Uniswap V3 Liquidity Pool Stats</h1>
+    <p class="subtitle">Enter a pool contract address and load live metrics from the Uniswap V3 subgraph.</p>
+
+    <form id="pool-form" class="controls">
+      <label for="pool-id">Pool Address</label>
+      <div class="row">
+        <input
+          id="pool-id"
+          name="poolId"
+          value="0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8"
+          placeholder="0x..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Load Stats</button>
+      </div>
+      <small>Default: USDC/WETH 0.3% fee pool</small>
+    </form>
+
+    <section id="status" class="status">Ready.</section>
+
+    <section id="stats" class="stats hidden">
+      <h2 id="pool-name"></h2>
+      <div class="grid">
+        <article><h3>TVL (USD)</h3><p id="total-value-locked"></p></article>
+        <article><h3>Liquidity</h3><p id="liquidity"></p></article>
+        <article><h3>24H Volume (USD)</h3><p id="volume"></p></article>
+        <article><h3>Total Fees (USD)</h3><p id="fees"></p></article>
+        <article><h3>Token 0 Price</h3><p id="token0-price"></p></article>
+        <article><h3>Token 1 Price</h3><p id="token1-price"></p></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
